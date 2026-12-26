@@ -11,25 +11,22 @@
     ],
     "rules": [
       {"rule_set": ["ads"], "action": "predefined", "rcode": "NXDOMAIN"},
-      {"domain_suffix": [".lan", ".local", ".arpa", ".home.arpa", ".internal"], "server": "local"},
+      {"domain_suffix": [".arpa"], "server": "local"},
       {"rule_set": ["private", "apple", "bilibili", "cn"], "server": "local"},
       {"rule_set": ["games-cn", "games"], "server": "cn"},
-      {"rule_set": ["google-cn", "proxy", "ai"], "action": "evaluate", "server": "foreign-cf", "tag": "cf"},
-      {"rule_set": ["google-cn", "proxy", "ai"], "action": "evaluate", "server": "foreign-gg", "tag": "gg"},
-      {"rule_set": ["google-cn", "proxy", "ai"], "match_response": "cf", "race": true, "server": "foreign-cf"},
-      {"rule_set": ["google-cn", "proxy", "ai"], "match_response": "gg", "race": true, "server": "foreign-gg"},
-      {"rule_set": ["google-cn", "proxy", "ai"], "server": "foreign-cf"}
+      {"rule_set": ["google-cn", "proxy", "ai", "telegram"], "action": "evaluate", "server": "foreign-cf", "tag": "cf"},
+      {"rule_set": ["google-cn", "proxy", "ai", "telegram"], "action": "evaluate", "server": "foreign-gg", "tag": "gg"},
+      {"rule_set": ["google-cn", "proxy", "ai", "telegram"], "match_response": "cf", "race": true, "server": "foreign-cf"},
+      {"rule_set": ["google-cn", "proxy", "ai", "telegram"], "match_response": "gg", "race": true, "server": "foreign-gg"},
+      {"rule_set": ["google-cn", "proxy", "ai", "telegram"], "server": "foreign-cf"}
     ],
     "final": "cn",
     "timeout": "5s"
   },
   "inbounds": [
-    {"type": "direct", "tag": "dns-in", "listen": "127.0.0.1", "listen_port": 1053},
-    {"type": "http", "tag": "http-in", "listen": "127.0.0.1", "listen_port": 8080},
-    {"type": "socks", "tag": "socks-in", "listen": "127.0.0.1", "listen_port": 1080},
+    {"type": "direct", "tag": "dns-in", "listen": "::", "listen_port": 1053},
     {"type": "redirect", "tag": "redirect-in", "listen": "::", "listen_port": 7890},
-    {"type": "tproxy", "tag": "tproxy-in", "listen": "::", "listen_port": 7891, "udp_mapping": "address_and_port_dependent", "udp_filtering": "address_and_port_dependent"},
-    {"type": "tun", "tag": "tun-in", "interface_name": "momo", "address": ["172.31.0.1/30", "fdfe:dcba:9876::1/126"], "auto_route": false, "auto_redirect": false}
+    {"type": "tproxy", "tag": "tproxy-in", "listen": "::", "listen_port": 7891, "udp_mapping": "address_and_port_dependent", "udp_filtering": "address_and_port_dependent"}
   ],
   "outbounds": [
     {"type": "urltest", "url": "http://www.gstatic.com/generate_204", "interval": "1m", "tolerance": 50, "tag": "默认代理", "outbounds": ["自动选择", "香港", "台湾", "日本", "韩国", "新加坡", "美国"]},
@@ -81,9 +78,8 @@
     "final": "直连",
     "default_http_client": "直连下载"
   },
-  "ntp": {"enabled": true, "server": "ntp.aliyun.com"},
   "services": [
-    {"type": "api", "tag": "api", "listen": "0.0.0.0", "listen_port": 9096, "secret": "c332d66b1b6c4169805a660b94ac5f37", "access_control_allow_origin": ["*"], "dashboard": {"enabled": true, "download_url": "https://gh-proxy.org/https://github.com/SagerNet/sing-box-dashboard/archive/refs/heads/gh-pages.zip", "http_client": "直连下载", "update_interval": "7d"}}
+    {"type": "api", "tag": "api", "listen": "0.0.0.0", "listen_port": 9096, "secret": "708e199ee77aeef39e83207e16c14ee9", "access_control_allow_origin": ["*"], "dashboard": {"enabled": true, "download_url": "https://gh-proxy.org/https://github.com/SagerNet/sing-box-dashboard/archive/refs/heads/gh-pages.zip", "http_client": "直连下载", "update_interval": "7d"}}
   ],
   "experimental": {"cache_file": {"enabled": true, "path": "cache.db"}}
 }
