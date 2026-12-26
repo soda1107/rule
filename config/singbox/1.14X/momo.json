@@ -1,6 +1,6 @@
 {
   "$schema": "https://sing-box.sagernet.org/schema.json",
-  "log": {"level": "error", "timestamp": true},
+  "log": {"level": "warn", "timestamp": true},
   "dns": {
     "servers": [
       {"type": "udp", "tag": "bootstrap", "server": "223.5.5.5"},
@@ -83,7 +83,7 @@
   },
   "ntp": {"enabled": true, "server": "ntp.aliyun.com"},
   "services": [
-    {"type": "api", "tag": "api", "listen": "0.0.0.0", "listen_port": 9096, "secret": "8da80c63d99a2ad441363ffd14247f84", "access_control_allow_origin": ["*"], "dashboard": {"enabled": true, "http_client": "直连下载", "update_interval": "7d"}}
+    {"type": "api", "tag": "api", "listen": "0.0.0.0", "listen_port": 9096, "secret": "c332d66b1b6c4169805a660b94ac5f37", "access_control_allow_origin": ["*"], "dashboard": {"enabled": true, "download_url": "https://gh-proxy.org/https://github.com/SagerNet/sing-box-dashboard/archive/refs/heads/gh-pages.zip", "http_client": "直连下载", "update_interval": "7d"}}
   ],
   "experimental": {"cache_file": {"enabled": true, "path": "cache.db"}}
 }
