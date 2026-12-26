@@ -4,16 +4,15 @@
   "dns": {
     "servers": [
       {"type": "udp", "tag": "bootstrap", "server": "223.5.5.5"},
-      {"type": "udp", "tag": "local", "server": "127.0.0.1", "server_port": 53},
+      {"type": "udp", "tag": "local", "server": "127.0.0.1", "server_port": 53, "detour": "直连"},
       {"type": "h3", "tag": "cn", "server": "dns.alidns.com", "server_port": 443, "path": "/dns-query", "tls": {"enabled": true, "server_name": "dns.alidns.com"}, "domain_resolver": "bootstrap"},
       {"type": "https", "tag": "foreign-cf", "server": "cloudflare-dns.com", "server_port": 443, "path": "/dns-query", "tls": {"enabled": true, "server_name": "cloudflare-dns.com"}, "domain_resolver": "bootstrap", "detour": "默认代理"},
       {"type": "https", "tag": "foreign-gg", "server": "dns.google", "server_port": 443, "path": "/dns-query", "tls": {"enabled": true, "server_name": "dns.google"}, "domain_resolver": "bootstrap", "detour": "默认代理"}
     ],
     "rules": [
-      {"domain_suffix": [".lan", ".local", ".arpa", ".home.arpa", ".internal"], "server": "local"},
-      {"rule_set": ["private"], "server": "local"},
       {"rule_set": ["ads"], "action": "predefined", "rcode": "NXDOMAIN"},
-      {"rule_set": ["apple", "bilibili", "cn"], "server": "local"},
+      {"domain_suffix": [".lan", ".local", ".arpa", ".home.arpa", ".internal"], "server": "local"},
+      {"rule_set": ["apple", "bilibili", "cn","private"], "server": "local"},
       {"rule_set": ["games-cn", "games"], "server": "cn"},
       {"rule_set": ["google-cn", "proxy", "ai"], "action": "evaluate", "server": "foreign-cf", "tag": "cf"},
       {"rule_set": ["google-cn", "proxy", "ai"], "action": "evaluate", "server": "foreign-gg", "tag": "gg"},
@@ -67,7 +66,7 @@
     ],
     "rules": [
       {"action": "sniff", "sniffer": ["http", "tls", "quic"], "timeout": "1s"},
-      {"inbound": ["redirect-in", "tproxy-in"], "protocol": "dns", "action": "hijack-dns"},
+      {"inbound": ["redirect-in", "tproxy-in", "dns-in"], "protocol": "dns", "action": "hijack-dns"},
       {"ip_is_private": true, "outbound": "直连"},
       {"rule_set": ["privateip", "private"], "outbound": "直连"},
       {"rule_set": ["ads"], "action": "reject"},
@@ -84,7 +83,7 @@
   },
   "ntp": {"enabled": true, "server": "ntp.aliyun.com"},
   "services": [
-    {"type": "api", "tag": "api", "listen": "127.0.0.1", "listen_port": 9096, "secret": "c168bd81157e7cad81b33e521850da89", "dashboard": {"enabled": true, "http_client": "直连下载"}}
+    {"type": "api", "tag": "api", "listen": "0.0.0.0", "listen_port": 9096, "secret": "98efeb72623991775ebea74138092de6", "access_control_allow_origin": ["*"], "dashboard": {"enabled": true, "http_client": "直连下载", "update_interval": "7d"}}
   ],
   "experimental": {"cache_file": {"enabled": true, "path": "cache.db"}}
 }
