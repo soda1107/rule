@@ -4,7 +4,7 @@
   "dns": {
     "servers": [
       {"type": "udp", "tag": "bootstrap", "server": "223.5.5.5"},
-      {"type": "udp", "tag": "local", "server": "127.0.0.1", "server_port": 53, "detour": "直连"},
+      {"type": "udp", "tag": "local", "server": "127.0.0.1", "server_port": 53},
       {"type": "h3", "tag": "cn", "server": "dns.alidns.com", "server_port": 443, "path": "/dns-query", "tls": {"enabled": true, "server_name": "dns.alidns.com"}, "domain_resolver": "bootstrap"},
       {"type": "https", "tag": "foreign-cf", "server": "cloudflare-dns.com", "server_port": 443, "path": "/dns-query", "tls": {"enabled": true, "server_name": "cloudflare-dns.com"}, "domain_resolver": "bootstrap", "detour": "默认代理"},
       {"type": "https", "tag": "foreign-gg", "server": "dns.google", "server_port": 443, "path": "/dns-query", "tls": {"enabled": true, "server_name": "dns.google"}, "domain_resolver": "bootstrap", "detour": "默认代理"}
@@ -44,25 +44,25 @@
     {"type": "urltest", "url": "http://www.gstatic.com/generate_204", "interval": "1m", "tolerance": 50, "tag": "自动选择", "outbounds": []},
     {"type": "direct", "tag": "直连"}
   ],
-  "http_clients": [{"tag": "直连下载", "detour": "直连"}],
+  "http_clients": [{"tag": "直连下载"}],
   "route": {
     "auto_detect_interface": true,
     "default_domain_resolver": "bootstrap",
     "rule_set": [
-      {"type": "remote", "tag": "ads", "format": "binary", "url": "https://gh-proxy.org/https://github.com/DustinWin/ruleset_geodata/releases/download/sing-box-ruleset/ads.srs", "download_detour": "直连", "update_interval": "7d"},
-      {"type": "remote", "tag": "ai", "format": "binary", "url": "https://gh-proxy.org/https://github.com/DustinWin/ruleset_geodata/releases/download/sing-box-ruleset/ai.srs", "download_detour": "直连", "update_interval": "7d"},
-      {"type": "remote", "tag": "apple", "format": "binary", "url": "https://gh-proxy.org/https://raw.githubusercontent.com/SagerNet/sing-geosite/rule-set/geosite-apple.srs", "download_detour": "直连", "update_interval": "7d"},
-      {"type": "remote", "tag": "bilibili", "format": "binary", "url": "https://gh-proxy.org/https://github.com/DustinWin/ruleset_geodata/releases/download/sing-box-ruleset/bilibili.srs", "download_detour": "直连", "update_interval": "7d"},
-      {"type": "remote", "tag": "cn", "format": "binary", "url": "https://gh-proxy.org/https://github.com/DustinWin/ruleset_geodata/releases/download/sing-box-ruleset/cn.srs", "download_detour": "直连", "update_interval": "7d"},
-      {"type": "remote", "tag": "games", "format": "binary", "url": "https://gh-proxy.org/https://github.com/DustinWin/ruleset_geodata/releases/download/sing-box-ruleset/games.srs", "download_detour": "直连", "update_interval": "7d"},
-      {"type": "remote", "tag": "games-cn", "format": "binary", "url": "https://gh-proxy.org/https://github.com/DustinWin/ruleset_geodata/releases/download/sing-box-ruleset/games-cn.srs", "download_detour": "直连", "update_interval": "7d"},
-      {"type": "remote", "tag": "google-cn", "format": "binary", "url": "https://gh-proxy.org/https://github.com/DustinWin/ruleset_geodata/releases/download/sing-box-ruleset/google-cn.srs", "download_detour": "直连", "update_interval": "7d"},
-      {"type": "remote", "tag": "private", "format": "binary", "url": "https://gh-proxy.org/https://github.com/DustinWin/ruleset_geodata/releases/download/sing-box-ruleset/private.srs", "download_detour": "直连", "update_interval": "7d"},
-      {"type": "remote", "tag": "proxy", "format": "binary", "url": "https://gh-proxy.org/https://github.com/DustinWin/ruleset_geodata/releases/download/sing-box-ruleset/proxy.srs", "download_detour": "直连", "update_interval": "7d"},
-      {"type": "remote", "tag": "privateip", "format": "binary", "url": "https://gh-proxy.org/https://github.com/DustinWin/ruleset_geodata/releases/download/sing-box-ruleset/privateip.srs", "download_detour": "直连", "update_interval": "7d"},
-      {"type": "remote", "tag": "telegramip", "format": "binary", "url": "https://gh-proxy.org/https://github.com/DustinWin/ruleset_geodata/releases/download/sing-box-ruleset/telegramip.srs", "download_detour": "直连", "update_interval": "7d"},
-      {"type": "remote", "tag": "cnip", "format": "binary", "url": "https://gh-proxy.org/https://github.com/DustinWin/ruleset_geodata/releases/download/sing-box-ruleset/cnip.srs", "download_detour": "直连", "update_interval": "7d"},
-      {"type": "remote", "tag": "telegram", "format": "binary", "url": "https://gh-proxy.org/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/telegram.srs", "download_detour": "直连", "update_interval": "7d"}
+      {"type": "remote", "tag": "ads", "format": "binary", "url": "https://gh-proxy.org/https://github.com/DustinWin/ruleset_geodata/releases/download/sing-box-ruleset/ads.srs", "update_interval": "7d"},
+      {"type": "remote", "tag": "ai", "format": "binary", "url": "https://gh-proxy.org/https://github.com/DustinWin/ruleset_geodata/releases/download/sing-box-ruleset/ai.srs", "update_interval": "7d"},
+      {"type": "remote", "tag": "apple", "format": "binary", "url": "https://gh-proxy.org/https://raw.githubusercontent.com/SagerNet/sing-geosite/rule-set/geosite-apple.srs", "update_interval": "7d"},
+      {"type": "remote", "tag": "bilibili", "format": "binary", "url": "https://gh-proxy.org/https://github.com/DustinWin/ruleset_geodata/releases/download/sing-box-ruleset/bilibili.srs", "update_interval": "7d"},
+      {"type": "remote", "tag": "cn", "format": "binary", "url": "https://gh-proxy.org/https://github.com/DustinWin/ruleset_geodata/releases/download/sing-box-ruleset/cn.srs", "update_interval": "7d"},
+      {"type": "remote", "tag": "games", "format": "binary", "url": "https://gh-proxy.org/https://github.com/DustinWin/ruleset_geodata/releases/download/sing-box-ruleset/games.srs", "update_interval": "7d"},
+      {"type": "remote", "tag": "games-cn", "format": "binary", "url": "https://gh-proxy.org/https://github.com/DustinWin/ruleset_geodata/releases/download/sing-box-ruleset/games-cn.srs", "update_interval": "7d"},
+      {"type": "remote", "tag": "google-cn", "format": "binary", "url": "https://gh-proxy.org/https://github.com/DustinWin/ruleset_geodata/releases/download/sing-box-ruleset/google-cn.srs", "update_interval": "7d"},
+      {"type": "remote", "tag": "private", "format": "binary", "url": "https://gh-proxy.org/https://github.com/DustinWin/ruleset_geodata/releases/download/sing-box-ruleset/private.srs", "update_interval": "7d"},
+      {"type": "remote", "tag": "proxy", "format": "binary", "url": "https://gh-proxy.org/https://github.com/DustinWin/ruleset_geodata/releases/download/sing-box-ruleset/proxy.srs", "update_interval": "7d"},
+      {"type": "remote", "tag": "privateip", "format": "binary", "url": "https://gh-proxy.org/https://github.com/DustinWin/ruleset_geodata/releases/download/sing-box-ruleset/privateip.srs", "update_interval": "7d"},
+      {"type": "remote", "tag": "telegramip", "format": "binary", "url": "https://gh-proxy.org/https://github.com/DustinWin/ruleset_geodata/releases/download/sing-box-ruleset/telegramip.srs", "update_interval": "7d"},
+      {"type": "remote", "tag": "cnip", "format": "binary", "url": "https://gh-proxy.org/https://github.com/DustinWin/ruleset_geodata/releases/download/sing-box-ruleset/cnip.srs", "update_interval": "7d"},
+      {"type": "remote", "tag": "telegram", "format": "binary", "url": "https://gh-proxy.org/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/telegram.srs", "update_interval": "7d"}
     ],
     "rules": [
       {"action": "sniff", "sniffer": ["http", "tls", "quic"], "timeout": "1s"},
@@ -83,7 +83,7 @@
   },
   "ntp": {"enabled": true, "server": "ntp.aliyun.com"},
   "services": [
-    {"type": "api", "tag": "api", "listen": "0.0.0.0", "listen_port": 9096, "secret": "18eb17c932cfd4055c53f93583f28129", "access_control_allow_origin": ["*"], "dashboard": {"enabled": true, "http_client": "直连下载", "update_interval": "7d"}}
+    {"type": "api", "tag": "api", "listen": "0.0.0.0", "listen_port": 9096, "secret": "8da80c63d99a2ad441363ffd14247f84", "access_control_allow_origin": ["*"], "dashboard": {"enabled": true, "http_client": "直连下载", "update_interval": "7d"}}
   ],
   "experimental": {"cache_file": {"enabled": true, "path": "cache.db"}}
 }
