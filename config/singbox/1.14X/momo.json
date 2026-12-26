@@ -12,7 +12,7 @@
     "rules": [
       {"rule_set": ["ads"], "action": "predefined", "rcode": "NXDOMAIN"},
       {"domain_suffix": [".lan", ".local", ".arpa", ".home.arpa", ".internal"], "server": "local"},
-      {"rule_set": ["apple", "bilibili", "cn","private"], "server": "local"},
+      {"rule_set": ["private", "apple", "bilibili", "cn"], "server": "local"},
       {"rule_set": ["games-cn", "games"], "server": "cn"},
       {"rule_set": ["google-cn", "proxy", "ai"], "action": "evaluate", "server": "foreign-cf", "tag": "cf"},
       {"rule_set": ["google-cn", "proxy", "ai"], "action": "evaluate", "server": "foreign-gg", "tag": "gg"},
@@ -66,7 +66,7 @@
     ],
     "rules": [
       {"action": "sniff", "sniffer": ["http", "tls", "quic"], "timeout": "1s"},
-      {"inbound": ["redirect-in", "tproxy-in", "dns-in"], "protocol": "dns", "action": "hijack-dns"},
+      {"inbound": ["dns-in"], "action": "hijack-dns"},
       {"ip_is_private": true, "outbound": "直连"},
       {"rule_set": ["privateip", "private"], "outbound": "直连"},
       {"rule_set": ["ads"], "action": "reject"},
@@ -83,7 +83,7 @@
   },
   "ntp": {"enabled": true, "server": "ntp.aliyun.com"},
   "services": [
-    {"type": "api", "tag": "api", "listen": "0.0.0.0", "listen_port": 9096, "secret": "98efeb72623991775ebea74138092de6", "access_control_allow_origin": ["*"], "dashboard": {"enabled": true, "http_client": "直连下载", "update_interval": "7d"}}
+    {"type": "api", "tag": "api", "listen": "0.0.0.0", "listen_port": 9096, "secret": "18eb17c932cfd4055c53f93583f28129", "access_control_allow_origin": ["*"], "dashboard": {"enabled": true, "http_client": "直连下载", "update_interval": "7d"}}
   ],
   "experimental": {"cache_file": {"enabled": true, "path": "cache.db"}}
 }
